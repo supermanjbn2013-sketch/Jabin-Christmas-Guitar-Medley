@@ -44,12 +44,12 @@
     {
       "number": 8,
       "title": "Deck the Halls",
-      "arrangement_status": "melody verification and arrangement pending"
+      "arrangement_status": "melody excerpt transcribed and transposed to C major"
     },
     {
       "number": 9,
       "title": "Ding Dong Merrily on High",
-      "arrangement_status": "melody verification and arrangement pending"
+      "arrangement_status": "melody excerpt transcribed and transposed to C major"
     },
     {
       "number": 10,
@@ -94,7 +94,7 @@
     {
       "number": 18,
       "title": "Jingle Bells",
-      "arrangement_status": "melody verification and arrangement pending"
+      "arrangement_status": "melody excerpt transcribed in C major"
     },
     {
       "number": 19,
@@ -114,7 +114,7 @@
     {
       "number": 22,
       "title": "O Christmas Tree",
-      "arrangement_status": "melody verification and arrangement pending"
+      "arrangement_status": "melody excerpt transcribed and transposed to C major"
     },
     {
       "number": 23,
@@ -256,5 +256,6 @@
       "title": "Ding Dong! Merrily on High (Reprise)",
       "arrangement_status": "melody verification and arrangement pending"
     }
-  ]
+  ],
+  "source_note": "Four 32-note melody excerpts currently verified against the public-domain carol tune arrays in doohinkus/kris-jangle. See data/verified_seed_arrangements.json and THIRD_PARTY_NOTICES.md. Remaining carols are not yet arranged."
 }
