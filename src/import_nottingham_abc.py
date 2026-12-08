@@ -30,12 +30,12 @@ DEFAULT_CHORDS = ["C", "G7", "Am", "F", "C", "Dm", "G7", "C"]
 
 
 def split_tunes(source: str) -> dict[int, str]:
-    chunks = re.split(r"(?m)(?=^X:\\s*\\d+\\s*$)", source)
+    chunks = re.split(r"(?m)(?=^X:\s*\d+\s*$)", source)
     found = {}
     for chunk in chunks:
-        match = re.search(r"(?m)^X:\\s*(\\d+)\\s*$", chunk)
+        match = re.search(r"(?m)^X:\s*(\d+)\s*$", chunk)
         if match:
-            found[int(match.group(1))] = chunk.strip() + "\\n"
+            found[int(match.group(1))] = chunk.strip() + "\n"
     return found
 
 
@@ -46,7 +46,7 @@ def make_single_tune(chunk: str, transpose: int) -> str:
     if key_index is None:
         raise ValueError("Selected ABC tune has no K: key field.")
     lines.insert(key_index + 1, f"%%MIDI transpose {transpose}")
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def midi_events(path: Path) -> list[dict]:
@@ -117,7 +117,7 @@ def main():
         "key": "C major",
         "license": "GPL-3.0-or-later (derived tune data)",
         "songs": songs,
-    }, indent=2) + "\\n", encoding="utf-8")
+    }, indent=2) + "\n", encoding="utf-8")
     print(f"Converted {len(songs)} traditional carols to {args.output}")
 
 
