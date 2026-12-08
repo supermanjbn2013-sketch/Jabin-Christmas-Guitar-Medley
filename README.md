@@ -1,24 +1,29 @@
 # Jabin Christmas Guitar Medley
 
-A reproducible workflow for one continuous instrumental Christmas-carol medley.
+A reproducible workflow for one continuous instrumental Christmas-carol medley, using the uploaded relaxing classical-guitar recording as the arrangement reference.
 
 ## Sound and arrangement target
-- 50 carols, arranged in C major where the source melody permits.
-- Spanish Gypsy / flamenco-rumba feel.
-- Recorded nylon-string classical guitar carries the melody.
-- Recorded Spanish rhythm guitar, bass, cajón/hand percussion and optional soft strings support it.
-- Instrumental only, no vocals; seamless crossfades; one MP3.
+- 50 carols, in C major where the melody and guitar voicings permit.
+- Gentle, romantic classical-guitar fingerstyle throughout.
+- Warm nylon-string classical guitar carries the melody in the foreground.
+- Soft arpeggiated guitar harmony, warm bass, and restrained sustained accompaniment support the lead.
+- No flamenco/gypsy-rumba groove, prominent percussion, hard strumming, or synthetic keyboard-like lead.
+- Instrumental only; smooth phrase-aware transitions; one continuous stereo MP3.
+
+The detailed style target is documented in [docs/reference-style.md](docs/reference-style.md).
 
 ## Renderer: recorded audio only
-The production workflow is now `src/render_audio_medley.py`. It accepts real recorded WAV, FLAC or MP3 stems and uses FFmpeg to mix, level, crossfade and encode them to a 256 kbps MP3. It does not generate notes, use MIDI, or load a SoundFont. The nylon-guitar lead must be an actual recorded performance. Each backing stem can be a separately recorded instrument track.
+The recorded-audio production path is `src/render_audio_medley.py`. It accepts recorded WAV, FLAC or MP3 stems and uses FFmpeg to mix, level, crossfade and encode a 256 kbps MP3. It does not generate notes, use MIDI, or load a SoundFont. The lead must be an actual recorded nylon-guitar performance; optional backing stems can be separately recorded instruments.
 
-Use `data/audio_manifest.example.json` as the manifest template. Paths are relative to the manifest file. Each song requires a `lead` stem; `rhythm`, `bass`, `percussion` and `pad` are optional. Supply files only when you have permission to reuse them. Keep attribution and license documents beside the audio assets.
+Use `data/audio_manifest.example.json` as the manifest template. Paths are relative to the manifest file. Each song requires a `lead` stem; `rhythm`, `bass`, `percussion` and `pad` are optional. Supply only audio you have permission to reuse and keep attribution/license documents beside the assets.
 
-## Important production status
-The previous MIDI/SoundFont renderer is not the production path and is no longer called by the GitHub Actions workflow. The new renderer is an audio mixer/encoder, not a synthesizer or an instrument performer. It cannot create a real guitar performance from a title or from a MIDI file. Recorded performances/stems are still required before a genuine instrumental MP3 can be rendered. No copyrighted OPM or Jose Mari Chan melody/recording is included without appropriate rights.
+## Production status and limitations
+The mixer/encoder combines existing recorded audio; it does not perform the guitar or create a performance from song titles. A direct physical-model audio renderer could generate sound without MIDI, but that output would be synthesized rather than a true recording and must be labelled honestly. A realistic recorded-guitar result requires licensed or permission-cleared guitar performances/stems. Do not claim the medley is ready until the actual audio has been rendered and checked.
+
+The older MIDI/SoundFont renderer is not the production path. Do not use it for the requested deliverable. No copyrighted OPM or Jose Mari Chan melody, published arrangement, or recording is included without the necessary rights.
 
 ## GitHub Actions
-Run **Render recorded Christmas audio medley** manually after committing the licensed audio stems and a completed manifest (for example, `data/audio_manifest.json`). The resulting MP3 is uploaded as a workflow artifact.
+Run the recorded-audio workflow manually after committing the permitted audio stems and a completed manifest (for example, `data/audio_manifest.json`). The resulting MP3 is uploaded as a workflow artifact.
 
 ## Catalog
-Filipino/Tagalog requests are tracked in `data/tagalog_carols.json`; the Jose Mari Chan album reference list is in `data/jose_mari_chan_carols.json`. Catalog entries are not completed audio recordings. Every melody and recording must be rights-cleared independently.
+Filipino/Tagalog requests are tracked in `data/tagalog_carols.json`; the Jose Mari Chan album reference list is in `data/jose_mari_chan_carols.json`. Catalog entries are not completed audio recordings. Every melody, arrangement, and recording must be rights-cleared independently.
