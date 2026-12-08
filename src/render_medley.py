@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Render 50 arranged carols into one MIDI, then WAV/MP3 via FluidSynth/FFmpeg.
-
-Each melody event: {"n": MIDI_pitch, "d": quarter_note_beats, "v": velocity?}
-Each song: {"title": str, "melody": [...], "chords": ["C","G","Am","F"], "bars": int}
-"""
+"""Render carols with a nylon-guitar lead and Spanish rumba accompaniment."""
 from __future__ import annotations
 import argparse, json, shutil, subprocess, tempfile
 from pathlib import Path
 import pretty_midi
 
-GM_NYLON = 24       # GM program numbers are zero-based.
+GM_NYLON = 24
 GM_STEEL = 25
 GM_BASS = 32
 GM_STRINGS = 48
@@ -33,11 +29,11 @@ def build_midi(data, bpm_override=None, allow_partial=False):
     if len(songs) != 50 and not allow_partial:
         raise ValueError(f"Final medley requires exactly 50 carols; got {len(songs)}. Use --allow-partial only for a clearly labelled development preview.")
     midi = pretty_midi.PrettyMIDI(initial_tempo=float(data.get("tempo", 112)))
-    lead = pretty_midi.Instrument(program=GM_NYLON, name="Nylon-string melody")
-    rhythm = pretty_midi.Instrument(program=GM_STEEL, name="Spanish rhythm guitar")
-    bass = pretty_midi.Instrument(program=GM_BASS, name="Warm bass")
-    strings = pretty_midi.Instrument(program=GM_STRINGS, name="Soft strings")
-    drums = pretty_midi.Instrument(program=0, is_drum=True, name="Light hand percussion")
+    lead = pretty_midi.Instrument(program=GM_NYLON, name="Nylon-string melody lead")
+    rhythm = pretty_midi.Instrument(program=GM_STEEL, name="Spanish rumba rhythm guitar")
+    bass = pretty_midi.Instrument(program=GM_BASS, name="Warm melodic bass")
+    strings = pretty_midi.Instrument(program=GM_STRINGS, name="Soft sustained chord pad")
+    drums = pretty_midi.Instrument(program=0, is_drum=True, name="Cajon and hand percussion")
     cursor = 0.0
     for ix, song in enumerate(songs, 1):
         title = song.get("title", f"Carol {ix}")
@@ -64,21 +60,54 @@ def build_midi(data, bpm_override=None, allow_partial=False):
         for bar in range(bars):
             t = cursor + bar*4*beat
             chord_name = progression[bar % len(progression)]
-            if chord_name not in CHORDS:
-                raise ValueError(f"{title}: unsupported chord {chord_name}.")
+            next_name = progression[(bar + 1) % len(progression)]
+            if chord_name not in CHORDS or next_name not in CHORDS:
+                raise ValueError(f"{title}: unsupported chord in progression.")
             tones = CHORDS[chord_name]
-            note(bass, tones[0]-12, t, beat*0.78, 72)
-            # Short offbeat chord attacks suggest flamenco-rumba rasgueado.
-            for offset in (0.5, 1.5, 2.5, 3.5):
-                for tone in tones:
-                    note(rhythm, tone+12, t+offset*beat, beat*0.24, 42)
+            next_root = CHORDS[next_name][0] - 12
+
+            # Bass: root, fifth, octave and a soft approach into the next bar.
+            root = tones[0] - 12
+            fifth = tones[-1] - 12
+            note(bass, root, t, beat*0.72, 78)
+            note(bass, fifth, t+beat*1.5, beat*0.38, 58)
+            note(bass, root+12, t+beat*2, beat*0.68, 68)
+            note(bass, next_root if abs(next_root-root) <= 7 else root+7,
+                 t+beat*3.5, beat*0.32, 52)
+
+            # Full but restrained 8th-note rumba strum; accented downstrokes
+            # and lighter upstrokes create motion without masking the melody.
+            strum = [
+                (0.0, 48, 0.30), (0.5, 30, 0.20),
+                (1.0, 40, 0.24), (1.5, 27, 0.18),
+                (2.0, 45, 0.28), (2.5, 29, 0.18),
+                (3.0, 38, 0.23), (3.5, 32, 0.19),
+            ]
+            for offset, velocity, length in strum:
+                # Tiny stagger gives the chord a hand-strummed feel.
+                for j, tone in enumerate(tones):
+                    note(rhythm, tone+12, t+offset*beat+j*0.009,
+                         beat*length, velocity-(j*2))
+
+            # A quiet upper arpeggio adds movement between vocal-like melody phrases.
+            arp = [tones[0]+24, tones[1]+24, tones[-1]+24, tones[1]+24]
+            for step, pitch in enumerate(arp):
+                note(rhythm, pitch, t+(step+0.5)*beat,
+                     beat*0.22, 24 if step % 2 else 30)
+
+            # Warm sustained pad under the guitar, with a gentle fade at bar end.
             for tone in tones:
-                note(strings, tone+12, t, beat*3.75, 22)
-            # Soft cajón-like kick/tap pattern on the percussion channel.
-            note(drums, 36, t, beat*0.10, 32)
-            note(drums, 38, t+beat, beat*0.10, 25)
-            note(drums, 38, t+beat*3, beat*0.10, 24)
-        # Brief overlap is avoided; the next tune begins on the following downbeat.
+                note(strings, tone+12, t, beat*3.82, 19)
+
+            # Cajon-style low thump and muted hand taps; restrained in the mix.
+            note(drums, 36, t, beat*0.10, 35)
+            note(drums, 38, t+beat, beat*0.08, 23)
+            note(drums, 37, t+beat*2, beat*0.08, 18)
+            note(drums, 38, t+beat*3, beat*0.08, 25)
+            note(drums, 42, t+beat*0.5, beat*0.06, 14)
+            note(drums, 42, t+beat*1.5, beat*0.06, 14)
+            note(drums, 42, t+beat*2.5, beat*0.06, 14)
+            note(drums, 42, t+beat*3.5, beat*0.06, 16)
         cursor += max(local_beats, bars*4)*beat
     midi.instruments.extend([lead, rhythm, bass, strings, drums])
     return midi
