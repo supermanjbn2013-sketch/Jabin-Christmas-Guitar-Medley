@@ -45,7 +45,7 @@ def make_single_tune(chunk: str, transpose: int) -> str:
     # abc2midi's positional tune selector is the ABC X: reference number,
     # not the tune's position in the extracted source collection.
     for index, line in enumerate(lines):
-        if re.match(r"^X:\\s*\\d+\\s*$", line):
+        if re.match(r"^X:\s*\d+\s*$", line):
             lines[index] = "X:1"
             break
     # Put the MIDI transpose directive after the first K: field, before music.
