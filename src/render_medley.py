@@ -79,7 +79,7 @@ def build_midi(data, bpm_override=None, allow_partial=False):
             note(drums, 38, t+beat, beat*0.10, 25)
             note(drums, 38, t+beat*3, beat*0.10, 24)
         # Brief overlap is avoided; the next tune begins on the following downbeat.
-        cursor += max(local_beats, bars*4)*beat + 0.5*beat
+        cursor += max(local_beats, bars*4)*beat
     midi.instruments.extend([lead, rhythm, bass, strings, drums])
     return midi
 
