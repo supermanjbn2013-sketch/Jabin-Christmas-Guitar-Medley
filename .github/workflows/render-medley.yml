@@ -3,6 +3,11 @@ name: Render Christmas guitar medley
 on:
   workflow_dispatch:
     inputs:
+      preview_only:
+        description: Render only the currently verified carol excerpts (not the final 50-song medley)
+        required: true
+        type: boolean
+        default: true
       tempo:
         description: Optional global tempo override in BPM
         required: false
@@ -10,7 +15,7 @@ on:
       output_name:
         description: MP3 filename
         required: true
-        default: christmas-medley.mp3
+        default: christmas-medley-preview.mp3
 
 permissions:
   contents: read
@@ -39,10 +44,19 @@ jobs:
           test -s assets/GeneralUser_GS.sf2
       - name: Render MP3
         env:
+          PREVIEW_ONLY: ${{ inputs.preview_only }}
           TEMPO: ${{ inputs.tempo }}
           OUTPUT_NAME: ${{ inputs.output_name }}
         run: |
-          args=(--input data/carols.json --soundfont assets/GeneralUser_GS.sf2 --output "dist/$OUTPUT_NAME")
+          if [ "$PREVIEW_ONLY" = "true" ]; then
+            INPUT_FILE=data/verified_seed_arrangements.json
+            PARTIAL_FLAG=--allow-partial
+          else
+            INPUT_FILE=data/carols.json
+            PARTIAL_FLAG=
+          fi
+          args=(--input "$INPUT_FILE" --soundfont assets/GeneralUser_GS.sf2 --output "dist/$OUTPUT_NAME")
+          if [ -n "$PARTIAL_FLAG" ]; then args+=("$PARTIAL_FLAG"); fi
           if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
           python src/render_medley.py "${args[@]}"
           cp assets/GeneralUser_GS_LICENSE.txt dist/
