@@ -1,0 +1,260 @@
+{
+  "project": "Jabin Christmas Guitar Medley",
+  "target_count": 50,
+  "key": "C major",
+  "style": "Spanish Gypsy / flamenco-rumba",
+  "lead_instrument": "Nylon-string classical guitar",
+  "instrumental": true,
+  "carols": [
+    {
+      "number": 1,
+      "title": "Away in a Manger",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 2,
+      "title": "Angels We Have Heard on High",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 3,
+      "title": "Angels from the Realms of Glory",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 4,
+      "title": "As with Gladness Men of Old",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 5,
+      "title": "Auld Lang Syne",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 6,
+      "title": "Bring a Torch, Jeannette, Isabella",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 7,
+      "title": "Coventry Carol",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 8,
+      "title": "Deck the Halls",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 9,
+      "title": "Ding Dong Merrily on High",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 10,
+      "title": "The First Noel",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 11,
+      "title": "God Rest Ye Merry, Gentlemen",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 12,
+      "title": "Good Christian Men, Rejoice",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 13,
+      "title": "Good King Wenceslas",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 14,
+      "title": "Hark! The Herald Angels Sing",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 15,
+      "title": "The Holly and the Ivy",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 16,
+      "title": "I Saw Three Ships",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 17,
+      "title": "It Came Upon the Midnight Clear",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 18,
+      "title": "Jingle Bells",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 19,
+      "title": "Joy to the World",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 20,
+      "title": "Lo, How a Rose E'er Blooming",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 21,
+      "title": "March of the Three Kings",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 22,
+      "title": "O Christmas Tree",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 23,
+      "title": "O Come, All Ye Faithful",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 24,
+      "title": "O Come, O Come, Emmanuel",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 25,
+      "title": "O Holy Night",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 26,
+      "title": "O Little Town of Bethlehem",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 27,
+      "title": "Once in Royal David's City",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 28,
+      "title": "Past Three O'Clock",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 29,
+      "title": "Pat-a-Pan",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 30,
+      "title": "Silent Night",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 31,
+      "title": "Sussex Carol",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 32,
+      "title": "The Boar's Head Carol",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 33,
+      "title": "The Cherry Tree Carol",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 34,
+      "title": "The Friendly Beasts",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 35,
+      "title": "The Gloucestershire Wassail",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 36,
+      "title": "The Holly Bears a Berry",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 37,
+      "title": "The Infant King",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 38,
+      "title": "The Shepherds' Farewell",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 39,
+      "title": "The Snow Lay on the Ground",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 40,
+      "title": "The Twelve Days of Christmas",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 41,
+      "title": "There's a Song in the Air",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 42,
+      "title": "Tomorrow Shall Be My Dancing Day",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 43,
+      "title": "Up on the Housetop",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 44,
+      "title": "We Three Kings",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 45,
+      "title": "We Wish You a Merry Christmas",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 46,
+      "title": "What Child Is This?",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 47,
+      "title": "While Shepherds Watched Their Flocks",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 48,
+      "title": "Wexford Carol",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 49,
+      "title": "Whence Is That Goodly Fragrance Flowing?",
+      "arrangement_status": "melody verification and arrangement pending"
+    },
+    {
+      "number": 50,
+      "title": "Ding Dong! Merrily on High (Reprise)",
+      "arrangement_status": "melody verification and arrangement pending"
+    }
+  ]
+}
