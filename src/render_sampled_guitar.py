@@ -17,7 +17,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 BASE = "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar"
-MANIFEST_URL = BASE + "/manifest.json"
+MANIFEST_URL = BASE + "/manifest.json"\nCATALOG_URL = "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/catalog.json"
 SAMPLE_DIR_URL = BASE + "/ogg/"
 SAMPLE_RATE = 48000
 STRINGS = {
@@ -28,7 +28,7 @@ STRINGS = {
     "StringB": (59, 0.13),
     "StringHighE": (64, 0.22),
 }
-NOTE_RE = re.compile(r"INSGuitarNylon_(String[A-Za-z]+)_(Vel01Finger|Vel02Pick|Vel03Pick)_([A-G](?:s)?[0-9])_01\\.wav$")
+NOTE_RE = re.compile(r"INSGuitarNylon_(String[A-Za-z]+)_(Vel01Finger|Vel02Pick|Vel03Pick)_([A-G](?:s)?[0-9])_01\.wav$")
 
 
 def note_number(name: str) -> int:
@@ -141,13 +141,6 @@ def main() -> None:
     role_gain = {"melody": 0.92, "arpeggio": 0.32, "bass": 0.48, "harmony": 0.25}
 
     assigned = [(event, choose_string(event[2], inventory)) for event in events]
-    next_on_string = {}
-    for start, duration, pitch, velocity, role in events:
-        string_name = choose_string(pitch, inventory)
-        if string_name in next_on_string:
-            next_on_string[string_name] = min(next_on_string[string_name], start)
-        else:
-            next_on_string[string_name] = start
     for index, ((start, duration, pitch, velocity, role), string_name) in enumerate(assigned, 1):
         exact = (string_name, "Vel01Finger", pitch)
         candidates = [(abs(pitch - key[2]), key) for key in inventory
@@ -163,10 +156,15 @@ def main() -> None:
                 audio = audio.mean(axis=1)
             cache_samples[sample_path] = audio
         audio = pitch_shift(cache_samples[sample_path], pitch - sample_key[2])
-        # Use the natural recorded decay; apply only a gentle tail fade to avoid hard cutoffs.
-        max_len = min(len(audio), max(1, int(max(duration, 0.18) * SAMPLE_RATE)))
-        audio = audio[:max_len].copy()
-        fade_len = min(int(0.12 * SAMPLE_RATE), len(audio))
+        # Keep the full recorded decay. A new note assigned to the same string
+        # damps the previous one, as it does on a physical guitar.
+        next_start = next((later[0] for later, later_string in assigned[index:]
+                           if later_string == string_name), None)
+        if next_start is not None:
+            audio = audio[:max(1, min(len(audio), int((next_start - start) * SAMPLE_RATE)))].copy()
+        else:
+            audio = audio.copy()
+        fade_len = min(int(0.18 * SAMPLE_RATE), len(audio))
         if fade_len > 0:
             audio[-fade_len:] *= np.linspace(1.0, 0.0, fade_len, dtype=np.float32)
         level = role_gain[role] * (0.55 + 0.45 * velocity / 90.0)
