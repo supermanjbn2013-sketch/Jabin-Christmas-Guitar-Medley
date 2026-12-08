@@ -6,24 +6,26 @@ A reproducible workflow for one continuous instrumental Christmas-carol medley, 
 - 50 carols, in C major where the melody and guitar voicings permit.
 - Gentle, romantic classical-guitar fingerstyle throughout.
 - Warm nylon-string classical guitar carries the melody in the foreground.
-- Soft arpeggiated guitar harmony, warm bass, and restrained sustained accompaniment support the lead.
+- Soft arpeggiated guitar harmony and warm bass notes support the lead.
 - No flamenco/gypsy-rumba groove, prominent percussion, hard strumming, or synthetic keyboard-like lead.
 - Instrumental only; smooth phrase-aware transitions; one continuous stereo MP3.
 
 The detailed style target is documented in [docs/reference-style.md](docs/reference-style.md).
 
-## Renderer: recorded audio only
-The recorded-audio production path is `src/render_audio_medley.py`. It accepts recorded WAV, FLAC or MP3 stems and uses FFmpeg to mix, level, crossfade and encode a 256 kbps MP3. It does not generate notes, use MIDI, or load a SoundFont. The lead must be an actual recorded nylon-guitar performance; optional backing stems can be separately recorded instruments.
+## Direct sampled-audio renderer (no MIDI)
+The new production engine is `src/render_sampled_guitar.py`. It plays recorded nylon-string guitar note samples directly into a PCM audio mix, then encodes the mix to a 256 kbps stereo MP3 with FFmpeg. It does not create a MIDI file, use a SoundFont, or call a MIDI synthesizer.
 
-Use `data/audio_manifest.example.json` as the manifest template. Paths are relative to the manifest file. Each song requires a `lead` stem; `rhythm`, `bass`, `percussion` and `pad` are optional. Supply only audio you have permission to reuse and keep attribution/license documents beside the assets.
+The engine uses Meta Nylon Guitar, a 348-sample, 48 kHz / 24-bit multi-sampled classical guitar library released under CC0-1.0. The collection includes six string zones and a dedicated warm fingerstyle layer. The renderer uses the fingerstyle samples, respects the guitar's natural recorded decay, damps a string when a later note is played on that same string, adds subtle stereo room ambience, and keeps the lead ahead of the backing arpeggios.
 
-## Production status and limitations
-The mixer/encoder combines existing recorded audio; it does not perform the guitar or create a performance from song titles. A direct physical-model audio renderer could generate sound without MIDI, but that output would be synthesized rather than a true recording and must be labelled honestly. A realistic recorded-guitar result requires licensed or permission-cleared guitar performances/stems. Do not claim the medley is ready until the actual audio has been rendered and checked.
+The upstream sample files are downloaded into a local cache during the GitHub Actions run; the resulting MP3 is a rendered audio file. The project does not bundle the full sample library in Git.
 
-The older MIDI/SoundFont renderer is not the production path. Do not use it for the requested deliverable. No copyrighted OPM or Jose Mari Chan melody, published arrangement, or recording is included without the necessary rights.
+## Renderer test and current score status
+`data/audio_score.example.json` is a short C-major fingerstyle test phrase. It is only a renderer smoke test, not a Christmas medley. The repository currently has four verified 32-note public-domain carol excerpts in `data/verified_seed_arrangements.json`; these are not full songs and do not yet make the requested 50-song score.
 
-## GitHub Actions
-Run the recorded-audio workflow manually after committing the permitted audio stems and a completed manifest (for example, `data/audio_manifest.json`). The resulting MP3 is uploaded as a workflow artifact.
+Run **Render sampled nylon-guitar audio** in GitHub Actions to create a test MP3 artifact. The workflow also runs automatically when its renderer or test-score files change. To render a full medley later, the completed song-by-song score must be supplied as JSON to the same engine.
 
-## Catalog
-Filipino/Tagalog requests are tracked in `data/tagalog_carols.json`; the Jose Mari Chan album reference list is in `data/jose_mari_chan_carols.json`. Catalog entries are not completed audio recordings. Every melody, arrangement, and recording must be rights-cleared independently.
+## Recorded-stem mixer
+`src/render_audio_medley.py` remains available when actual recorded lead and backing stems are supplied. It mixes existing WAV, FLAC, or MP3 performances and encodes one MP3. It does not perform instruments or create a guitar performance from song titles.
+
+## Catalog and rights
+Filipino/Tagalog requests are tracked in `data/tagalog_carols.json`; the Jose Mari Chan album reference list is in `data/jose_mari_chan_carols.json`. Catalog entries are not completed audio recordings. Every melody, arrangement, and recording must be rights-cleared independently. The four public-domain melody excerpts and the CC0 guitar sample library are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
