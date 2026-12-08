@@ -20,7 +20,7 @@ The engine uses Meta Nylon Guitar, a 348-sample, 48 kHz / 24-bit multi-sampled c
 The upstream sample files are downloaded into a local cache during the GitHub Actions run; the resulting MP3 is a rendered audio file. The project does not bundle the full sample library in Git.
 
 ## Renderer test and current score status
-`data/audio_score.example.json` is a short C-major fingerstyle test phrase. It is only a renderer smoke test, not a Christmas medley. The repository currently has four verified 32-note public-domain carol excerpts in `data/verified_seed_arrangements.json`; these are not full songs and do not yet make the requested 50-song score.
+`data/audio_score.example.json` is a short C-major fingerstyle test phrase. It is only a renderer smoke test, not a Christmas medley. The current generated score contains 12 entries: four verified 32-note public-domain carol excerpts plus eight selected Nottingham ABC carol arrangements. The ABC arrangements now use the chord symbols printed in their source scores to drive the bass and fingerpicked arpeggio accompaniment. This is still far short of the requested 50 full songs; the four seed entries are excerpts, not full songs.
 
 Run **Render sampled nylon-guitar audio** in GitHub Actions to create a test MP3 artifact. The workflow also runs automatically when its renderer or test-score files change. To render a full medley later, the completed song-by-song score must be supplied as JSON to the same engine.
 
