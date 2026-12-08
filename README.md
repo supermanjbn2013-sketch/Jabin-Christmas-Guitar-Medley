@@ -30,3 +30,6 @@ Run the manual workflow after adding a repository Actions secret named `SOUNDFON
 
 ## Sound
 The SoundFont determines instrument realism. MIDI is not a live guitarist, but careful articulation, strumming, velocity, dynamics and mixing can make a convincing synthesized nylon-guitar arrangement.
+
+## Filipino / Tagalog carol section
+The project now tracks a dedicated Tagalog section in `data/tagalog_carols.json`. It includes Tagalog-name versions of public-domain melodies (Dinggin! Awit ng Anghel, Ang Unang Noel, O Magsaya, and Halina, Halina) for the instrumental arrangement, without reproducing modern Tagalog lyric texts. `Sa May Bahay ang Aming Bati` is listed for source-melody verification. `Ang Pasko ay Sumapit` and `Pasko Na Naman` are held back until melody and rights status are adequately cleared. These Tagalog variants will be included in the final audio once their corresponding core melody arrangements are complete and verified.
