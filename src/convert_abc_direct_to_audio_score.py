@@ -17,6 +17,9 @@ SELECTED = {
     4: ("God Rest Ye Merry, Gentlemen", 5),
     5: ("Good Christian Men, Rejoice", -5),
     13: ("We Three Kings", 5),
+    6: ("The Holly and the Ivy", -5),
+    8: ("Nos Galan", -5),
+    9: ("On Christmas Night", -7),
 }
 CHORDS = {
     "C": [48,55,60,64], "G": [43,50,55,59], "Am": [45,52,57,60],
@@ -64,12 +67,14 @@ def parse_tune(chunk, transpose):
     text=re.sub(r'"[^"]*"',' ',text)
     text=re.sub(r"\[[A-Za-z]:[^]]*\]", " ", text)
     text=re.sub(r"!.*?!|\+.*?\+", " ", text)
+    # ABC line-continuation markers join the next physical line.
+    text=text.replace("\\", " ")
     # Expand the common whole-section repeat notation used in this collection.
     if "|:" in text and ":|" in text:
         left, rest=text.split("|:",1)
         body, right=rest.split(":|",1)
         text=left+body+body+right
-    tokens=re.findall(r"\(3|\{[^}]*\}|\^\^|__|\^|_|=|[A-Ga-g][,']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\||\[\d|:\||\|:|\|\]|[-<>]",text)
+    tokens=re.findall(r"\(3|\{[^}]*\}|(?:\^\^|__|\^|_|=)?[A-Ga-g][,']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\||\[\d|:\||\|:|\|\]|[-<>]",text)
     events=[]; cursor=0.0; accidental={}; pending_tie=False
     for tok in tokens:
         if tok in ("|","|: ",":|","||","[1","[2","|]"):
@@ -78,19 +83,19 @@ def parse_tune(chunk, transpose):
         if tok in ("(3",): continue
         if tok in ("-",): pending_tie=True; continue
         if tok in (">","<"): continue
-        m=re.fullmatch(r"([A-Ga-g])([,']*)([0-9]*(?:/[0-9]*)?)",tok)
+        m=re.fullmatch(r"(\^\^|__|\^|_|=)?([A-Ga-g])([,']*)([0-9]*(?:/[0-9]*)?)",tok)
         if not m:
             if tok[:1].lower() in ("z","x"):
                 dur=unit_quarters*length_factor(tok[1:])
                 cursor+=dur
             continue
-        letter,octaves,length=m.groups()
+        accidental_token,letter,octaves,length=m.groups()
         dur=unit_quarters*length_factor(length)
         base_oct=5 if letter.islower() else 4
         octave=base_oct+octaves.count("'")-octaves.count(",")
-        explicit=0
-        # ABC accidental tokens are emitted separately; apply most recent key signature.
-        if tok.startswith("^"): explicit=1
+        explicit_map={"^^":2,"^":1,"_":-1,"__":-2,"=":0}
+        if accidental_token:
+            accidental[letter.upper()]=explicit_map[accidental_token]
         pitch=12*(octave+1)+NATURAL[letter.upper()]+accidental.get(letter.upper(),sig.get(letter.upper(),0))+transpose
         if not 40 <= pitch <= 83:
             raise ValueError(f"Transposed pitch {pitch} outside guitar lead range in {fields.get('T','tune')}")
