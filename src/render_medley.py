@@ -53,8 +53,9 @@ def build_midi(data, bpm_override=None, allow_partial=False):
             dur = float(event["d"])
             if dur <= 0:
                 raise ValueError(f"{title}: melody duration must be positive.")
-            note(lead, int(event["n"]), cursor + local_beats*beat,
-                 dur*beat*0.94, event.get("v", 96))
+            if not event.get("rest"):
+                note(lead, int(event["n"]), cursor + local_beats*beat,
+                     dur*beat*0.94, event.get("v", 96))
             local_beats += dur
         progression = song.get("chords") or ["C","G","Am","F"]
         bars = int(song.get("bars") or max(1, round(local_beats/4)))
