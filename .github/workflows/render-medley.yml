@@ -67,7 +67,7 @@ jobs:
           if [ -n "$PARTIAL_FLAG" ]; then args+=("$PARTIAL_FLAG"); fi
           if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
           python src/render_medley.py "${args[@]}"
-          cp assets/GeneralUser_GS_LICENSE.txt dist/
+          cp assets/GeneralUser_GS_LICENSE.txt dist/\n          cp data/sources/NOTTINGHAM-DATASET-GPL-3.0.txt dist/
       - uses: actions/upload-artifact@v4
         with:
           name: christmas-guitar-medley-mp3
