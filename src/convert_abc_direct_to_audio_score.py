@@ -52,7 +52,7 @@ def length_factor(s):
     return (float(a) if a else 1.0) / (float(b) if b else 2.0)
 
 def chord_pitch_classes(symbol, transpose):
-    symbol = symbol.strip()
+    symbol = symbol.strip().replace("+", "#").replace("-", "b")
     m = re.fullmatch(r"([A-Ga-g])([#b]?)([^/]*)?(?:/([A-Ga-g])([#b]?))?", symbol)
     if not m:
         raise ValueError(f"Unsupported ABC chord symbol: {symbol}")
