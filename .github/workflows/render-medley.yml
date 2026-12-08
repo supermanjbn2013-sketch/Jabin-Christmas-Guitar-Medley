@@ -5,12 +5,13 @@ on:
     branches: [main]
     paths:
       - 'data/verified_seed_arrangements.json'
+      - 'data/sources/**'
       - 'src/**'
       - '.github/workflows/render-medley.yml'
   workflow_dispatch:
     inputs:
       preview_only:
-        description: Render only the currently verified carol excerpts (not the final 50-song medley)
+        description: Render the currently verified carols as a development preview
         required: true
         type: boolean
         default: true
@@ -20,8 +21,8 @@ on:
         default: ""
       output_name:
         description: MP3 filename
-        required: true
-        default: christmas-medley-preview.mp3
+        required: false
+        default: christmas-guitar-medley-preview.mp3
 
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install audio renderer
+      - name: Install audio renderer and ABC converter
         run: |
           sudo apt-get update
           sudo apt-get install -y fluidsynth ffmpeg abcmidi
@@ -52,32 +53,30 @@ jobs:
           curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/GeneralUser.sf2 -o assets/GeneralUser_GS.sf2
           curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/LICENSE.txt -o assets/GeneralUser_GS_LICENSE.txt
           test -s assets/GeneralUser_GS.sf2
+      - name: Prepare arrangement input
+        env:
+          PREVIEW_ONLY: ${{ github.event_name == 'push' || inputs.preview_only }}
+        run: |
+          if [ "$PREVIEW_ONLY" = "true" ]; then
+            python src/combine_preview.py --base data/verified_seed_arrangements.json --extra dist/nottingham-carols.json --output dist/preview-arrangements.json
+            echo "INPUT_FILE=dist/preview-arrangements.json" >> "$GITHUB_ENV"
+            echo "PARTIAL_FLAG=--allow-partial" >> "$GITHUB_ENV"
+          else
+            echo "INPUT_FILE=data/carols.json" >> "$GITHUB_ENV"
+            echo "PARTIAL_FLAG=" >> "$GITHUB_ENV"
+          fi
       - name: Render MP3
         env:
-          PREVIEW_ONLY: ${{ inputs.preview_only }}
           TEMPO: ${{ inputs.tempo }}
           OUTPUT_NAME: ${{ inputs.output_name }}
         run: |
-          if [ "$PREVIEW_ONLY" = "true" ]; then
-            python - <<'PY'
-import json
-from pathlib import Path
-base=json.loads(Path('data/verified_seed_arrangements.json').read_text())
-extra=json.loads(Path('dist/nottingham-carols.json').read_text())
-base['songs'].extend(extra['songs'])
-Path('dist/preview-arrangements.json').write_text(json.dumps(base))
-PY
-            INPUT_FILE=dist/preview-arrangements.json
-            PARTIAL_FLAG=--allow-partial
-          else
-            INPUT_FILE=data/carols.json
-            PARTIAL_FLAG=
-          fi
-          args=(--input "$INPUT_FILE" --soundfont assets/GeneralUser_GS.sf2 --output "dist/$OUTPUT_NAME")
+          name="${OUTPUT_NAME:-christmas-guitar-medley-preview.mp3}"
+          args=(--input "$INPUT_FILE" --soundfont assets/GeneralUser_GS.sf2 --output "dist/$name")
           if [ -n "$PARTIAL_FLAG" ]; then args+=("$PARTIAL_FLAG"); fi
           if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
           python src/render_medley.py "${args[@]}"
-          cp assets/GeneralUser_GS_LICENSE.txt dist/\n          cp data/sources/NOTTINGHAM-DATASET-GPL-3.0.txt dist/
+          cp assets/GeneralUser_GS_LICENSE.txt dist/
+          cp data/sources/NOTTINGHAM-DATASET-GPL-3.0.txt dist/
       - uses: actions/upload-artifact@v4
         with:
           name: christmas-guitar-medley-mp3
