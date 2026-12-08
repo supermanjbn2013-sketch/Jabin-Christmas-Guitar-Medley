@@ -42,6 +42,8 @@ jobs:
           sudo apt-get install -y fluidsynth ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Validate melody data
+        run: python -m unittest discover -s tests -v
       - name: Download GeneralUser GS SoundFont and license
         run: |
           mkdir -p assets
