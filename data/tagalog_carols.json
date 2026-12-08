@@ -1,6 +1,6 @@
 {
   "section": "Filipino / Tagalog Christmas carols",
-  "note": "The final deliverable is instrumental only. The Tagalog titles below identify Filipino-language versions of traditional public-domain carol tunes; no lyrics or modern recordings are copied into the MP3.",
+  "note": "The final deliverable is instrumental only. The Tagalog titles below identify Filipino-language versions of traditional public-domain carol tunes; no lyrics or modern recordings are copied into the MP3. Requested Filipino and OPM titles are catalogued separately from playable arrangements. No copyrighted melody, lyric, sheet music, or recording is copied merely by listing a title.",
   "included_variants": [
     {
       "title": "Dinggin! Awit ng Anghel",
@@ -46,5 +46,212 @@
     "https://singpraises.net/collections/tl/hymns",
     "https://www.saunderchoi.com/project/aguinaldo-carols/",
     "https://culturalcenter.gov.ph/press-release/boost-your-paskong-pinoy-knowledge-with-ccps-encyclopedia-of-philippine-art/"
+  ],
+  "requested_catalog": [
+    {
+      "title": "Ang Pasko Ay Sumapit",
+      "kind": "song",
+      "category": "Filipino traditional / folk Christmas",
+      "also_known_as": [
+        "Ang Pasko ay Sumapit"
+      ],
+      "status": "Catalogued; verify the exact melody source, attribution, and adaptation rights before arranging."
+    },
+    {
+      "title": "Sa Maybahay ang Aming Bati",
+      "kind": "song",
+      "category": "Filipino traditional / folk Christmas",
+      "also_known_as": [
+        "Sa May Bahay ang Aming Bati"
+      ],
+      "status": "Catalogued; verify melody source and reuse rights for the specific arrangement."
+    },
+    {
+      "title": "Pasko Na Naman",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; identify composer, lyricist, melody source, and obtain required arrangement rights."
+    },
+    {
+      "title": "Noche Buena",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; title may refer to more than one work; identify the intended composition before arranging."
+    },
+    {
+      "title": "Maligayang Pasko at Masaganang Bagong Taon",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify the exact composition, authorship, and arrangement rights."
+    },
+    {
+      "title": "Kampana ng Simbahan",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work, melody source, and arrangement rights."
+    },
+    {
+      "title": "Misa de Gallo",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify which composition or traditional melody is intended and clear any protected arrangement."
+    },
+    {
+      "title": "Himig Pasko",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and rights before arranging."
+    },
+    {
+      "title": "Payapang Daigdig",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify composer/source and arrangement rights."
+    },
+    {
+      "title": "OPM Christmas Classics",
+      "kind": "category",
+      "category": "OPM collection",
+      "status": "Collection heading; individual songs will be catalogued and rights-checked separately."
+    },
+    {
+      "title": "Pasko Na Sinta Ko",
+      "kind": "song",
+      "category": "OPM Christmas classic",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Sana Ngayong Pasko",
+      "kind": "song",
+      "category": "OPM Christmas classic",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Kumukutikutitap",
+      "kind": "song",
+      "category": "OPM Christmas classic",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Mano Po Ninong, Mano Po Ninang",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact composition and arrangement rights."
+    },
+    {
+      "title": "Miss Kita Kung Christmas",
+      "kind": "song",
+      "category": "OPM Christmas classic",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Pasko Na, Pasko Na!",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and arrangement rights."
+    },
+    {
+      "title": "Bituin",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; title is ambiguous; identify the intended Christmas composition before arranging."
+    },
+    {
+      "title": "Sino Si Santa Klaus?",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work, attribution, and arrangement rights."
+    },
+    {
+      "title": "Boom Tarat Tarat (Pasko Na)",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify the Christmas version/source and obtain required arrangement rights."
+    },
+    {
+      "title": "Christmas bonus",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact composition and arrangement rights."
+    },
+    {
+      "title": "Tuloy Na Tuloy Pa Rin Ang Pasko",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Nakaraang Pasko",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and arrangement rights."
+    },
+    {
+      "title": "Star ng Pasko (Bro, Ikaw ang Star ng Pasko)",
+      "kind": "song",
+      "category": "OPM Christmas classic",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Thank You, Ang Babait Ninyo",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and arrangement rights."
+    },
+    {
+      "title": "Just Love Ngayong Christmas",
+      "kind": "song",
+      "category": "OPM Christmas song",
+      "status": "Catalogued; verify source and obtain required arrangement rights."
+    },
+    {
+      "title": "Family is Forever",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and arrangement rights."
+    },
+    {
+      "title": "Sa Araw ng Pasko",
+      "kind": "song",
+      "category": "Filipino Christmas song",
+      "status": "Catalogued; verify exact work and arrangement rights."
+    },
+    {
+      "title": "Tagalog Translations of Western Carols",
+      "kind": "category",
+      "category": "Western carol translations",
+      "status": "Collection heading; use verified public-domain source melodies only, and separately verify rights in each Tagalog translation."
+    },
+    {
+      "title": "Tahimik na Gabi (Silent Night)",
+      "kind": "song",
+      "category": "Tagalog translation of a Western carol",
+      "based_on": "Silent Night",
+      "status": "The underlying traditional melody is public domain; verify the specific Tagalog translation and use an independently prepared arrangement."
+    },
+    {
+      "title": "O, Bayan ng Betlehem",
+      "kind": "song",
+      "category": "Tagalog translation of a Western carol",
+      "based_on": "O Little Town of Bethlehem",
+      "status": "Catalogued; verify the specific Tagalog translation and use a verified source for the underlying tune."
+    },
+    {
+      "title": "Halina, Halina (O Come, All Ye Faithful)",
+      "kind": "song",
+      "category": "Tagalog translation of a Western carol",
+      "based_on": "O Come, All Ye Faithful",
+      "status": "Matches the existing Halina, Halina entry; retain one musical arrangement and track this full requested title as an alias."
+    },
+    {
+      "title": "Magalak ang Mundo (Joy to the World)",
+      "kind": "song",
+      "category": "Tagalog translation of a Western carol",
+      "based_on": "Joy to the World",
+      "also_known_as": [
+        "O Magsaya"
+      ],
+      "status": "Underlying traditional melody is public domain; verify the specific Tagalog translation and prepare an independent arrangement."
+    }
   ]
 }
