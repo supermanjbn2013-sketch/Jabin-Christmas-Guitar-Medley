@@ -6,14 +6,7 @@ Four short melody excerpts in `data/verified_seed_arrangements.json` were transc
 Source: https://github.com/doohinkus/kris-jangle
 License: https://github.com/doohinkus/kris-jangle/blob/main/LICENSE
 
-## SoundFont
-The rendering workflow downloads GeneralUser GS from `ad-si/GeneralUser` and its accompanying license. GeneralUser GS is by S. Christian Collins and is distributed under GeneralUser GS License v2.0. It permits use in music creation, including commercial recordings. Read the full license in the downloaded artifact before redistributing the SoundFont itself.
-
-Source: https://github.com/ad-si/GeneralUser
-License: https://github.com/ad-si/GeneralUser/blob/master/LICENSE.txt
-
-## MIDI renderer
-FluidSynth: https://github.com/FluidSynth/fluidsynth
+## Audio encoding
 FFmpeg: https://ffmpeg.org/
 
 ## Additional traditional carol melody data
