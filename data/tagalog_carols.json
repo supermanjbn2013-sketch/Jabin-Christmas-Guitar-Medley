@@ -1,0 +1,50 @@
+{
+  "section": "Filipino / Tagalog Christmas carols",
+  "note": "The final deliverable is instrumental only. The Tagalog titles below identify Filipino-language versions of traditional public-domain carol tunes; no lyrics or modern recordings are copied into the MP3.",
+  "included_variants": [
+    {
+      "title": "Dinggin! Awit ng Anghel",
+      "based_on": "Hark! The Herald Angels Sing",
+      "tune_composer": "Felix Mendelssohn",
+      "status": "Use the public-domain Mendelssohn tune; Tagalog text is not reproduced"
+    },
+    {
+      "title": "Ang Unang Noel",
+      "based_on": "The First Noel",
+      "tune_source": "Traditional English carol",
+      "status": "Use the public-domain traditional melody; Tagalog text is not reproduced"
+    },
+    {
+      "title": "O Magsaya",
+      "based_on": "Joy to the World",
+      "tune_composer": "George Frideric Handel (tune tradition)",
+      "status": "Use the public-domain traditional melody; Tagalog text is not reproduced"
+    },
+    {
+      "title": "Halina, Halina",
+      "based_on": "O Come, All Ye Faithful",
+      "tune_source": "Traditional hymn tune associated with John Francis Wade",
+      "status": "Use the public-domain traditional melody; Tagalog text is not reproduced"
+    }
+  ],
+  "filipino_carols_pending_verification": [
+    {
+      "title": "Sa May Bahay ang Aming Bati",
+      "status": "Traditional Filipino carol; source melody and reuse rights for a specific arrangement still need verification"
+    },
+    {
+      "title": "Ang Pasko ay Sumapit",
+      "status": "Do not include yet; attribution and copyright status of the melody and Tagalog adaptation need clearance"
+    },
+    {
+      "title": "Pasko Na Naman",
+      "status": "Do not include yet; modern composer/lyricist credits require rights clearance"
+    }
+  ],
+  "source_references": [
+    "https://singpraises.net/collections/tl/hymns/3447/hark-the-herald-angels-sing",
+    "https://singpraises.net/collections/tl/hymns",
+    "https://www.saunderchoi.com/project/aguinaldo-carols/",
+    "https://culturalcenter.gov.ph/press-release/boost-your-paskong-pinoy-knowledge-with-ccps-encyclopedia-of-philippine-art/"
+  ]
+}
