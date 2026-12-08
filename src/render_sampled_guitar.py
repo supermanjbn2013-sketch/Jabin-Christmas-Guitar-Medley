@@ -17,7 +17,8 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 BASE = "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar"
-MANIFEST_URL = BASE + "/manifest.json"\nCATALOG_URL = "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/catalog.json"
+MANIFEST_URL = BASE + "/manifest.json"
+CATALOG_URL = "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/catalog.json"
 SAMPLE_DIR_URL = BASE + "/ogg/"
 SAMPLE_RATE = 48000
 STRINGS = {
