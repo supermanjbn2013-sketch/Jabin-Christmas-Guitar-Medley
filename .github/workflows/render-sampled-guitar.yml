@@ -1,6 +1,11 @@
 name: Render sampled nylon-guitar audio
 
 on:
+  push:
+    paths:
+      - "src/render_sampled_guitar.py"
+      - "data/audio_score.example.json"
+      - ".github/workflows/render-sampled-guitar.yml"
   workflow_dispatch:
     inputs:
       score_path:
@@ -33,10 +38,13 @@ jobs:
       - name: Install renderer dependencies
         run: python -m pip install --upgrade pip numpy scipy soundfile
 
+      - name: Check renderer syntax
+        run: python -m py_compile src/render_sampled_guitar.py
+
       - name: Render direct sampled-guitar MP3
         run: |
           python src/render_sampled_guitar.py \
-            --score "${{ inputs.score_path }}" \
+            --score "${{ inputs.score_path || 'data/audio_score.example.json' }}" \
             --output dist/sampled-nylon-guitar.mp3 \
             --cache assets/meta-nylon-guitar
 
