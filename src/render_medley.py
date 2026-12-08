@@ -26,10 +26,12 @@ def note(track, pitch, start, duration, velocity):
         pitch=max(0, min(127, int(pitch))),
         start=max(0.0, start), end=max(start + 0.035, start + duration)))
 
-def build_midi(data, bpm_override=None):
+def build_midi(data, bpm_override=None, allow_partial=False):
     songs = data.get("songs", [])
-    if len(songs) != 50:
-        raise ValueError(f"Expected 50 carols, got {len(songs)}.")
+    if not songs:
+        raise ValueError("No carol arrangements found.")
+    if len(songs) != 50 and not allow_partial:
+        raise ValueError(f"Final medley requires exactly 50 carols; got {len(songs)}. Use --allow-partial only for a clearly labelled development preview.")
     midi = pretty_midi.PrettyMIDI(initial_tempo=float(data.get("tempo", 112)))
     lead = pretty_midi.Instrument(program=GM_NYLON, name="Nylon-string melody")
     rhythm = pretty_midi.Instrument(program=GM_STEEL, name="Spanish rhythm guitar")
@@ -87,13 +89,14 @@ def main():
     ap.add_argument("--output", type=Path, default=root/"dist/christmas-medley.mp3")
     ap.add_argument("--soundfont", type=Path, default=root/"assets/GeneralUser_GS.sf2")
     ap.add_argument("--bpm", type=int)
+    ap.add_argument("--allow-partial", action="store_true", help="Permit fewer than 50 carols for a development preview only.")
     args = ap.parse_args()
     if not args.input.is_file():
         raise SystemExit(f"Arrangement file not found: {args.input}")
     if not args.soundfont.is_file():
         raise SystemExit(f"SoundFont not found: {args.soundfont}")
     data = json.loads(args.input.read_text(encoding="utf-8"))
-    midi = build_midi(data, args.bpm)
+    midi = build_midi(data, args.bpm, args.allow_partial)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     fluidsynth, ffmpeg = shutil.which("fluidsynth"), shutil.which("ffmpeg")
     if not fluidsynth or not ffmpeg:
