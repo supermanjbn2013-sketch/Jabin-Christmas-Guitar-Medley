@@ -1,0 +1,22 @@
+{
+  "description": "Example only. Replace every placeholder with properly licensed recorded audio files. The lead must be an actual recorded nylon-string guitar performance, already arranged in the desired key and tempo.",
+  "songs": [
+    {
+      "title": "Example carol",
+      "stems": {
+        "lead": "audio/example/nylon-guitar-lead.wav",
+        "rhythm": "audio/example/spanish-rhythm-guitar.wav",
+        "bass": "audio/example/bass.wav",
+        "percussion": "audio/example/cajon-percussion.wav",
+        "pad": "audio/example/soft-strings.wav"
+      },
+      "gains": {
+        "lead": 1.0,
+        "rhythm": 0.52,
+        "bass": 0.62,
+        "percussion": 0.34,
+        "pad": 0.22
+      }
+    }
+  ]
+}
