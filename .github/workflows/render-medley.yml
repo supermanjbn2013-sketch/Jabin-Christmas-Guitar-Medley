@@ -1,6 +1,12 @@
 name: Render Christmas guitar medley
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/verified_seed_arrangements.json'
+      - 'src/**'
+      - '.github/workflows/render-medley.yml'
   workflow_dispatch:
     inputs:
       preview_only:
