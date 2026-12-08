@@ -19,6 +19,8 @@ SELECTED = {
     6: ("The Holly and the Ivy", -5),
     8: ("Nos Galan", -5),
     9: ("On Christmas Night", -7),
+    2: ("Ding Dong Merrily on High", -2),
+    11: ("Wassail Song", 0),
 }
 NATURAL = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 KEY_SIGS = {
