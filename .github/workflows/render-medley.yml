@@ -31,7 +31,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Validate audio manifest
         run: |
-          python -m unittest tests/test_audio_renderer.py -v
+          python -m unittest discover -s tests -p 'test_audio_renderer.py' -v
           test -f "${{ inputs.manifest }}"
       - name: Mix recorded stems and render MP3
         run: |
