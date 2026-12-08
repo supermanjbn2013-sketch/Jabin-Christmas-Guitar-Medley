@@ -1,0 +1,54 @@
+name: Render Christmas guitar medley
+
+on:
+  workflow_dispatch:
+    inputs:
+      tempo:
+        description: Optional global tempo override in BPM
+        required: false
+        default: ""
+      output_name:
+        description: MP3 filename
+        required: true
+        default: christmas-medley.mp3
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install audio renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Restore SoundFont
+        env:
+          SOUNDFONT_BASE64: ${{ secrets.SOUNDFONT_BASE64 }}
+        run: |
+          test -n "$SOUNDFONT_BASE64" || { echo "Add SOUNDFONT_BASE64 as a repository Actions secret."; exit 1; }
+          mkdir -p assets
+          printf '%s' "$SOUNDFONT_BASE64" | base64 --decode > assets/GeneralUser_GS.sf2
+          test -s assets/GeneralUser_GS.sf2
+      - name: Render MP3
+        env:
+          TEMPO: ${{ inputs.tempo }}
+          OUTPUT_NAME: ${{ inputs.output_name }}
+        run: |
+          args=(--input data/carols.json --soundfont assets/GeneralUser_GS.sf2 --output "dist/$OUTPUT_NAME")
+          if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
+          python src/render_medley.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: christmas-guitar-medley-mp3
+          path: dist/*.mp3
+          if-no-files-found: error
