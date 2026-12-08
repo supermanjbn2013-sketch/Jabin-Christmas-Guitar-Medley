@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a guitar medley directly from recorded nylon-guitar samples. No MIDI or SoundFont."""
+"""Render a guitar medley directly from recorded nylon-guitar samples. No MIDI or SoundFont.\n\nUses CC0 Meta Nylon Guitar samples; note events are rendered directly into PCM audio."""
 from __future__ import annotations
 
 import argparse
