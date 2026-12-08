@@ -16,7 +16,7 @@ The project uses MIDI arrangement data rendered with FluidSynth and a General MI
 FluidSynth is an open-source SoundFont synthesizer. GeneralUser GS is a FluidSynth-compatible SoundFont whose author permits use for private and commercial music creation. Retain its license and attribution when configuring the soundfont.
 
 ## Status
-Repository foundation and rendering workflow are in progress. The 50 verified melody arrangements and final audio are separate deliverables. An empty template is not represented as a finished medley.
+Repository foundation and rendering workflow are committed. Four 32-note melody excerpts (Jingle Bells, Deck the Halls, Ding Dong Merrily on High, and O Christmas Tree) have been transcribed from an open-source public-domain carol melody reference and transposed to C major. The other 46 entries still need verified arrangements. A four-carol preview can be rendered through the Actions workflow; the final workflow rejects fewer than 50 arrangements. No MP3 is claimed as finished yet.
 
 ## Local use
 1. Install Python 3.11+, FluidSynth and FFmpeg.
