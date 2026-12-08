@@ -1,84 +1,46 @@
-name: Render Christmas guitar medley
+name: Render recorded Christmas audio medley
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'data/verified_seed_arrangements.json'
-      - 'data/sources/**'
-      - 'src/**'
-      - '.github/workflows/render-medley.yml'
   workflow_dispatch:
     inputs:
-      preview_only:
-        description: Render the currently verified carols as a development preview
+      manifest:
+        description: Path to the JSON manifest of recorded audio stems
         required: true
-        type: boolean
-        default: true
-      tempo:
-        description: Optional global tempo override in BPM
-        required: false
-        default: ""
+        default: data/audio_manifest.json
       output_name:
         description: MP3 filename
-        required: false
-        default: christmas-guitar-medley-preview.mp3
+        required: true
+        default: christmas-guitar-medley-recorded.mp3
+      crossfade:
+        description: Crossfade duration between songs in seconds (0-8)
+        required: true
+        default: "2"
 
 permissions:
   contents: read
 
 jobs:
-  render:
+  render-recorded-audio:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - name: Install audio renderer and ABC converter
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y fluidsynth ffmpeg abcmidi
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-      - name: Import additional traditional carols
-        run: python src/import_nottingham_abc.py --output dist/nottingham-carols.json
-      - name: Validate melody data
-        run: python -m unittest discover -s tests -v
-      - name: Download GeneralUser GS SoundFont and license
+          sudo apt-get install -y ffmpeg
+      - name: Validate audio manifest
         run: |
-          mkdir -p assets
-          curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/GeneralUser.sf2 -o assets/GeneralUser_GS.sf2
-          curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/LICENSE.txt -o assets/GeneralUser_GS_LICENSE.txt
-          test -s assets/GeneralUser_GS.sf2
-      - name: Prepare arrangement input
-        env:
-          PREVIEW_ONLY: ${{ github.event_name == 'push' || inputs.preview_only }}
+          python -m unittest tests/test_audio_renderer.py -v
+          test -f "${{ inputs.manifest }}"
+      - name: Mix recorded stems and render MP3
         run: |
-          if [ "$PREVIEW_ONLY" = "true" ]; then
-            python src/combine_preview.py --base data/verified_seed_arrangements.json --extra dist/nottingham-carols.json --output dist/preview-arrangements.json
-            echo "INPUT_FILE=dist/preview-arrangements.json" >> "$GITHUB_ENV"
-            echo "PARTIAL_FLAG=--allow-partial" >> "$GITHUB_ENV"
-          else
-            echo "INPUT_FILE=data/carols.json" >> "$GITHUB_ENV"
-            echo "PARTIAL_FLAG=" >> "$GITHUB_ENV"
-          fi
-      - name: Render MP3
-        env:
-          TEMPO: ${{ inputs.tempo }}
-          OUTPUT_NAME: ${{ inputs.output_name }}
-        run: |
-          name="${OUTPUT_NAME:-christmas-guitar-medley-preview.mp3}"
-          args=(--input "$INPUT_FILE" --soundfont assets/GeneralUser_GS.sf2 --output "dist/$name")
-          if [ -n "$PARTIAL_FLAG" ]; then args+=("$PARTIAL_FLAG"); fi
-          if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
-          python src/render_medley.py "${args[@]}"
-          cp assets/GeneralUser_GS_LICENSE.txt dist/
-          cp data/sources/NOTTINGHAM-DATASET-GPL-3.0.txt dist/
+          python src/render_audio_medley.py \
+            --manifest "${{ inputs.manifest }}" \
+            --output "dist/${{ inputs.output_name }}" \
+            --crossfade "${{ inputs.crossfade }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: christmas-guitar-medley-mp3
-          path: dist/*
+          name: christmas-guitar-medley-recorded-mp3
+          path: dist/*.mp3
           if-no-files-found: error
