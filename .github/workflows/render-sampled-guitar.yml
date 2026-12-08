@@ -5,6 +5,8 @@ on:
     paths:
       - "src/render_sampled_guitar.py"
       - "src/convert_seed_to_audio_score.py"
+      - "src/convert_abc_direct_to_audio_score.py"
+      - "data/sources/nottingham-xmas.abc"
       - "data/verified_seed_arrangements.json"
       - "data/audio_score.example.json"
       - ".github/workflows/render-sampled-guitar.yml"
@@ -13,7 +15,7 @@ on:
       score_path:
         description: "Optional custom JSON score; leave blank to use the verified seed excerpts"
         required: false
-        default: "dist/seed-audio-score.json"
+        default: "dist/full-audio-score.json"
 
 permissions:
   contents: read
@@ -44,14 +46,18 @@ jobs:
         run: |
           python -m py_compile src/render_sampled_guitar.py
           python -m py_compile src/convert_seed_to_audio_score.py
+          python -m py_compile src/convert_abc_direct_to_audio_score.py
 
       - name: Convert verified carol excerpts to audio score
         run: python src/convert_seed_to_audio_score.py --input data/verified_seed_arrangements.json --output dist/seed-audio-score.json
 
+      - name: Add full traditional carol scores directly from ABC notation
+        run: python src/convert_abc_direct_to_audio_score.py --input data/sources/nottingham-xmas.abc --score dist/seed-audio-score.json --output dist/full-audio-score.json
+
       - name: Render direct sampled-guitar MP3
         run: |
           python src/render_sampled_guitar.py \
-            --score "${{ inputs.score_path || 'dist/seed-audio-score.json' }}" \
+            --score "${{ inputs.score_path || 'dist/full-audio-score.json' }}" \
             --output dist/sampled-nylon-guitar.mp3 \
             --cache assets/meta-nylon-guitar
 
