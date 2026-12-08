@@ -15,3 +15,10 @@ License: https://github.com/ad-si/GeneralUser/blob/master/LICENSE.txt
 ## MIDI renderer
 FluidSynth: https://github.com/FluidSynth/fluidsynth
 FFmpeg: https://ffmpeg.org/
+
+## Additional traditional carol melody data
+The source file `data/sources/nottingham-xmas.abc` is copied from `jukedeck/nottingham-dataset/ABC_original/xmas.abc`. Five traditional melodies are selected and converted to MIDI melody events by `src/import_nottingham_abc.py`: The Boar's Head Carol, Good King Wenceslas, God Rest Ye Merry, Gentlemen, Good Christian Men, Rejoice, and We Three Kings. These converted tune data are treated as GPL-3.0-or-later material and are kept separate from the project's MIT-licensed renderer code. The corresponding license text is included at `data/sources/NOTTINGHAM-DATASET-GPL-3.0.txt`.
+
+Source: https://github.com/jukedeck/nottingham-dataset
+Original ABC file: https://github.com/jukedeck/nottingham-dataset/blob/master/ABC_original/xmas.abc
+License: https://github.com/jukedeck/nottingham-dataset/blob/master/LICENSE.md
