@@ -51,10 +51,11 @@ def length_factor(s):
 
 def chord_pitch_classes(symbol, transpose):
     symbol = symbol.strip()
-    m = re.fullmatch(r"([A-G])([#b]?)([^/]*)?(?:/([A-Ga-g])([#b]?))?", symbol)
+    m = re.fullmatch(r"([A-Ga-g])([#b]?)([^/]*)?(?:/([A-Ga-g])([#b]?))?", symbol)
     if not m:
         raise ValueError(f"Unsupported ABC chord symbol: {symbol}")
     root, accidental, quality, bass, bass_acc = m.groups()
+    root = root.upper()
     root_pc = (NATURAL[root] + (1 if accidental == "#" else -1 if accidental == "b" else 0) + transpose) % 12
     quality = quality or ""
     if quality not in CHORD_INTERVALS:
