@@ -41,6 +41,13 @@ def split_tunes(source: str) -> dict[int, str]:
 
 def make_single_tune(chunk: str, transpose: int) -> str:
     lines = chunk.splitlines()
+    # Each extracted file contains exactly one tune. Renumber it X:1 because
+    # abc2midi's positional tune selector is the ABC X: reference number,
+    # not the tune's position in the extracted source collection.
+    for index, line in enumerate(lines):
+        if re.match(r"^X:\\s*\\d+\\s*$", line):
+            lines[index] = "X:1"
+            break
     # Put the MIDI transpose directive after the first K: field, before music.
     key_index = next((i for i, line in enumerate(lines) if line.startswith("K:")), None)
     if key_index is None:
@@ -92,9 +99,14 @@ def main():
             abc_path = tempdir / f"tune-{ref}.abc"
             midi_path = tempdir / f"tune-{ref}.mid"
             abc_path.write_text(make_single_tune(tunes[ref], transpose), encoding="utf-8")
-            subprocess.run([converter, str(abc_path), "1", "-Q", "112",
-                            "-NGUI", "-o", str(midi_path)],
-                           check=True, capture_output=True, text=True)
+            completed = subprocess.run([converter, str(abc_path), "1", "-Q", "112",
+                                        "-NGUI", "-o", str(midi_path)],
+                                       check=True, capture_output=True, text=True)
+            if not midi_path.exists():
+                raise RuntimeError(
+                    f"abc2midi did not create {midi_path.name}. "
+                    f"stdout={completed.stdout!r} stderr={completed.stderr!r}"
+                )
             melody = midi_events(midi_path)
             pitches = [event["n"] for event in melody if "n" in event]
             non_diatonic = sorted({p % 12 for p in pitches} - {0, 2, 4, 5, 7, 9, 11})
