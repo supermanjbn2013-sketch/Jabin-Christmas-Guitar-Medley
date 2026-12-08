@@ -214,7 +214,7 @@ def main():
     score["title"] = "Traditional Christmas carols — sampled nylon guitar"
     score["source_note"] = "Includes four verified seed melody excerpts and eight selected Nottingham ABC arrangements. ABC chord symbols drive the accompaniment."
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    a.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    a.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Added {len(SELECTED)} direct-ABC arrangements; total songs: {len(score['songs'])}")
 
 if __name__ == "__main__":
