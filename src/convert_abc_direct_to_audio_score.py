@@ -33,10 +33,10 @@ CHORD_INTERVALS = {
 }
 
 def split_tunes(src):
-    chunks = re.split(r"(?m)(?=^X:\\s*\\d+\\s*$)", src)
+    chunks = re.split(r"(?m)(?=^X:\s*\d+\s*$)", src)
     out = {}
     for chunk in chunks:
-        m = re.search(r"(?m)^X:\\s*(\\d+)\\s*$", chunk)
+        m = re.search(r"(?m)^X:\s*(\d+)\\s*$", chunk)
         if m:
             out[int(m.group(1))] = chunk
     return out
@@ -95,15 +95,15 @@ def parse_tune(chunk, transpose):
     key = fields.get("K", "C").split()[0]
     sig = KEY_SIGS.get(key, {})
     text = " ".join(music)
-    text = re.sub(r"\\[[A-Za-z]:[^]]*\\]", " ", text)
-    text = re.sub(r"!.*?!|\\+.*?\\+", " ", text)
-    text = text.replace("\\\\", " ")
+    text = re.sub(r"\[[A-Za-z]:[^]]*\]", " ", text)
+    text = re.sub(r"!.*?!|\+.*?\+", " ", text)
+    text = text.replace("\\", " ")
     if "|:" in text and ":|" in text:
         left, rest = text.split("|:", 1)
         body, right = rest.split(":|", 1)
         text = left + body + body + right
     tokens = re.findall(
-        r'"[^"]*"|\\(3|\\{[^}]*\\}|(?:\\^\\^|__|\\^|_|=)?[A-Ga-g][,\']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\\|:\\||\\|\\]|\\[\\d|\\|:|\\||[-<>]',
+        r'"[^"]*"|\(3|\{[^}]*\}|(?:\^\^|__|\^|_|=)?[A-Ga-g][,\']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\|:\||\|\]|\[\d|\|:|\||[-<>]',
         text,
     )
     notes, chord_changes = [], []
@@ -124,7 +124,7 @@ def parse_tune(chunk, transpose):
             continue
         if tok in (">", "<"):
             continue
-        m = re.fullmatch(r"(\\^\\^|__|\\^|_|=)?([A-Ga-g])([,']*)([0-9]*(?:/[0-9]*)?)", tok)
+        m = re.fullmatch(r"(\^\^|__|\^|_|=)?([A-Ga-g])([,']*)([0-9]*(?:/[0-9]*)?)", tok)
         if not m:
             if tok[:1].lower() in ("z", "x"):
                 cursor += unit_quarters * length_factor(tok[1:])
@@ -193,7 +193,7 @@ def make_song(title, transpose, chunk):
     return {
         "title": title, "tempo": bpm, "gap_after": 2.5, "events": events,
         "source": "Nottingham Music Database Christmas ABC collection",
-        "source_tune_number": int(re.search(r"(?m)^X:\\s*(\\d+)", chunk).group(1)),
+        "source_tune_number": int(re.search(r"(?m)^X:\s*(\d+)", chunk).group(1)),
         "source_license": "GPL-3.0-or-later",
         "accompaniment_note": "Bass and fingerpicked arpeggios follow the chord symbols printed in the source ABC; chord voicings are transposed to the selected guitar key.",
     }
