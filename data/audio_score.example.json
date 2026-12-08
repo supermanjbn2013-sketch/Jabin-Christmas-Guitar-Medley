@@ -1,0 +1,21 @@
+{
+  "title": "Sampled nylon-guitar renderer smoke test",
+  "note": "A short C-major arpeggio used only to verify the direct recorded-sample audio engine. This is not a Christmas-carol arrangement or the final medley.",
+  "songs": [
+    {
+      "title": "C-major fingerstyle test phrase",
+      "gap_after": 0,
+      "events": [
+        {"start": 0.00, "duration": 0.70, "note": 48, "velocity": 42, "role": "bass"},
+        {"start": 0.12, "duration": 0.55, "note": 55, "velocity": 48, "role": "arpeggio"},
+        {"start": 0.24, "duration": 0.55, "note": 60, "velocity": 52, "role": "arpeggio"},
+        {"start": 0.36, "duration": 0.65, "note": 64, "velocity": 54, "role": "melody"},
+        {"start": 0.82, "duration": 0.65, "note": 67, "velocity": 55, "role": "melody"},
+        {"start": 1.28, "duration": 0.85, "note": 72, "velocity": 58, "role": "melody"},
+        {"start": 1.90, "duration": 0.60, "note": 67, "velocity": 49, "role": "melody"},
+        {"start": 2.30, "duration": 0.65, "note": 64, "velocity": 46, "role": "melody"},
+        {"start": 2.72, "duration": 1.00, "note": 60, "velocity": 42, "role": "melody"}
+      ]
+    }
+  ]
+}
