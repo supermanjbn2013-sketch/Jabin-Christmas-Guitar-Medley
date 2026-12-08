@@ -31,13 +31,11 @@ jobs:
           sudo apt-get install -y fluidsynth ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Restore SoundFont
-        env:
-          SOUNDFONT_BASE64: ${{ secrets.SOUNDFONT_BASE64 }}
+      - name: Download GeneralUser GS SoundFont and license
         run: |
-          test -n "$SOUNDFONT_BASE64" || { echo "Add SOUNDFONT_BASE64 as a repository Actions secret."; exit 1; }
           mkdir -p assets
-          printf '%s' "$SOUNDFONT_BASE64" | base64 --decode > assets/GeneralUser_GS.sf2
+          curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/GeneralUser.sf2 -o assets/GeneralUser_GS.sf2
+          curl -fL --retry 3 https://raw.githubusercontent.com/ad-si/GeneralUser/master/LICENSE.txt -o assets/GeneralUser_GS_LICENSE.txt
           test -s assets/GeneralUser_GS.sf2
       - name: Render MP3
         env:
@@ -47,8 +45,9 @@ jobs:
           args=(--input data/carols.json --soundfont assets/GeneralUser_GS.sf2 --output "dist/$OUTPUT_NAME")
           if [ -n "$TEMPO" ]; then args+=(--bpm "$TEMPO"); fi
           python src/render_medley.py "${args[@]}"
+          cp assets/GeneralUser_GS_LICENSE.txt dist/
       - uses: actions/upload-artifact@v4
         with:
           name: christmas-guitar-medley-mp3
-          path: dist/*.mp3
+          path: dist/*
           if-no-files-found: error
