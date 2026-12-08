@@ -136,12 +136,19 @@ def main() -> None:
 
     inventory = load_inventory(args.cache)
     cache_samples = {}
-    end_time = max(e[0] + e[1] for e in events) + 3.0
+    end_time = max(e[0] for e in events) + 15.0
     mix = np.zeros((math.ceil(end_time * SAMPLE_RATE), 2), dtype=np.float32)
     role_gain = {"melody": 0.92, "arpeggio": 0.32, "bass": 0.48, "harmony": 0.25}
 
-    for index, (start, duration, pitch, velocity, role) in enumerate(events, 1):
+    assigned = [(event, choose_string(event[2], inventory)) for event in events]
+    next_on_string = {}
+    for start, duration, pitch, velocity, role in events:
         string_name = choose_string(pitch, inventory)
+        if string_name in next_on_string:
+            next_on_string[string_name] = min(next_on_string[string_name], start)
+        else:
+            next_on_string[string_name] = start
+    for index, ((start, duration, pitch, velocity, role), string_name) in enumerate(assigned, 1):
         exact = (string_name, "Vel01Finger", pitch)
         candidates = [(abs(pitch - key[2]), key) for key in inventory
                       if key[0] == string_name and key[1] == "Vel01Finger"]
