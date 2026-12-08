@@ -36,7 +36,7 @@ def split_tunes(src):
     chunks = re.split(r"(?m)(?=^X:\s*\d+\s*$)", src)
     out = {}
     for chunk in chunks:
-        m = re.search(r"(?m)^X:\s*(\d+)\\s*$", chunk)
+        m = re.search(r"(?m)^X:\s*(\d+)\s*$", chunk)
         if m:
             out[int(m.group(1))] = chunk
     return out
