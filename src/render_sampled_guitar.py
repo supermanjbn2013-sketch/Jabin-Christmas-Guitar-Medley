@@ -143,7 +143,7 @@ def main() -> None:
     cache_samples = {}
     end_time = max(e[0] for e in events) + 15.0
     mix = np.zeros((math.ceil(end_time * SAMPLE_RATE), 2), dtype=np.float32)
-    role_gain = {"melody": 0.92, "arpeggio": 0.32, "bass": 0.48, "harmony": 0.25}
+    role_gain = {"melody": 0.88, "arpeggio": 0.58, "bass": 0.62, "harmony": 0.38}
 
     assigned = [(event, choose_string(event[2], inventory)) for event in events]
     for index, ((start, duration, pitch, velocity, role), string_name) in enumerate(assigned, 1):
