@@ -52,8 +52,12 @@ def load_inventory(cache: Path) -> dict:
     manifest_path = cache / "manifest.json"
     fetch(MANIFEST_URL, manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("license") != "CC0-1.0":
-        raise RuntimeError("The nylon guitar sample collection is not marked CC0-1.0; refusing automatic use.")
+    catalog_path = cache / "catalog.json"
+    fetch(CATALOG_URL, catalog_path)
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    entry = next((item for item in catalog.get("collections", []) if item.get("id") == "meta-nylon-guitar"), None)
+    if not entry or entry.get("license") != "CC0-1.0":
+        raise RuntimeError("The nylon guitar sample collection is not verified as CC0-1.0; refusing automatic use.")
     inventory = {}
     for item in manifest["samples"]:
         wav_name = item["file"]
