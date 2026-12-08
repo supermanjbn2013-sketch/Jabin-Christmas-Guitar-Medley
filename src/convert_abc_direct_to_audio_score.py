@@ -62,14 +62,14 @@ def parse_tune(chunk, transpose):
     text=" ".join(music)
     # Strip chord symbols and ABC decorations; keep inline fields as separators.
     text=re.sub(r'"[^"]*"',' ',text)
-    text=re.sub(r"\\[[A-Za-z]:[^]]*\\]", " ", text)
-    text=re.sub(r"!.*?!|\\+.*?\\+", " ", text)
+    text=re.sub(r"\[[A-Za-z]:[^]]*\]", " ", text)
+    text=re.sub(r"!.*?!|\+.*?\+", " ", text)
     # Expand the common whole-section repeat notation used in this collection.
     if "|:" in text and ":|" in text:
         left, rest=text.split("|:",1)
         body, right=rest.split(":|",1)
         text=left+body+body+right
-    tokens=re.findall(r"\\(3|\\{[^}]*\\}|\\^\\^|__|\\^|_|=|[A-Ga-g][,']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\\||\\[\\d|:\\||\\|:|\\|\\]|[-<>]",text)
+    tokens=re.findall(r"\(3|\{[^}]*\}|\^\^|__|\^|_|=|[A-Ga-g][,']*[0-9]*(?:/[0-9]*)?|[zZxX][0-9]*(?:/[0-9]*)?|\||\[\d|:\||\|:|\|\]|[-<>]",text)
     events=[]; cursor=0.0; accidental={}; pending_tie=False
     for tok in tokens:
         if tok in ("|","|: ",":|","||","[1","[2","|]"):
@@ -133,7 +133,7 @@ def make_song(title, transpose, chunk):
     events.sort(key=lambda e:(e["start"],e["role"]=="melody"))
     return {"title":title,"tempo":bpm,"gap_after":2.5,"events":events,
             "source":"Nottingham Music Database Christmas ABC collection",
-            "source_tune_number":int(re.search(r"(?m)^X:\\s*(\\d+)",chunk).group(1)),
+            "source_tune_number":int(re.search(r"(?m)^X:\s*(\d+)",chunk).group(1)),
             "source_license":"GPL-3.0-or-later"}
 
 def main():
@@ -150,7 +150,7 @@ def main():
     score["title"]="Traditional Christmas carols — sampled nylon guitar"
     score["source_note"]="Includes verified seed excerpts plus full selected Nottingham ABC tunes."
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(score,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(score,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Added {len(SELECTED)} direct-ABC arrangements; total songs: {len(score['songs'])}")
 
 if __name__=="__main__": main()
